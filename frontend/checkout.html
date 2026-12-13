@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout | ShopEasy</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script defer src="js/common.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script defer src="js/checkout.js"></script>
+</head>
+
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="page-wrap narrow">
+
+        <div class="page-title">
+            <span class="eyebrow purple">ALMOST THERE</span>
+            <h1>Checkout</h1>
+            <p>Confirm your order and complete payment.</p>
+        </div>
+
+        <section class="form-card">
+
+            <h2>Order details</h2>
+
+            <div id="checkout-items"></div>
+
+            <div class="summary-line total">
+                <span>Order total</span>
+                <b id="checkout-total">₹0</b>
+            </div>
+
+            <label for="shipping-address">Delivery address</label>
+
+            <textarea
+                id="shipping-address"
+                rows="4"
+                placeholder="Enter your complete delivery address">
+            </textarea>
+
+            <button
+                id="place-order-btn"
+                class="btn btn-primary full">
+                Pay Now
+            </button>
+
+            <p id="checkout-message" class="message"></p>
+
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>

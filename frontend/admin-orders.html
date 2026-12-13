@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy | Order Management</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/admin-orders.css">
+</head>
+<body>
+
+<div id="orders-login-required" class="login-page" hidden>
+    <div class="login-card">
+        <div class="brand-mark">S</div>
+        <h1>Admin Login Required</h1>
+        <p class="muted">Please login to access order management.</p>
+        <a href="admin.html" class="primary-btn">Go to Admin Login</a>
+    </div>
+</div>
+
+<div id="orders-page" class="admin-layout" hidden>
+    <aside class="sidebar">
+        <a href="admin.html" class="sidebar-brand">
+            <span class="brand-mark small">S</span>
+            <span>ShopEasy</span>
+        </a>
+
+        <p class="sidebar-label">MAIN MENU</p>
+        <a href="admin.html" class="nav-link">
+            <span>▦</span> Dashboard
+        </a>
+        <a href="admin.html#products-section" class="nav-link">
+            <span>▣</span> Products
+        </a>
+        <a href="admin-orders.html" class="nav-link active">
+            <span>▤</span> Orders
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="index.html" class="nav-link">
+                <span>⌂</span> View Store
+            </a>
+            <button type="button" id="orders-logout-btn" class="logout-btn">
+                ↪ Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="muted small-text">STORE MANAGEMENT</p>
+                <h2>Order Management</h2>
+            </div>
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Manage customer orders</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <div>
+                    <h2>All Orders</h2>
+                    <p class="muted">View orders and update their delivery status.</p>
+                </div>
+                <button type="button" id="refresh-orders-btn" class="secondary-btn">
+                    ↻ Refresh Orders
+                </button>
+            </div>
+
+            <div class="order-stats">
+                <article class="order-stat-card">
+                    <span>Total Orders</span>
+                    <strong id="orders-total-count">0</strong>
+                </article>
+                <article class="order-stat-card">
+                    <span>Placed</span>
+                    <strong id="orders-placed-count">0</strong>
+                </article>
+                <article class="order-stat-card">
+                    <span>Shipped</span>
+                    <strong id="orders-shipped-count">0</strong>
+                </article>
+                <article class="order-stat-card">
+                    <span>Delivered</span>
+                    <strong id="orders-delivered-count">0</strong>
+                </article>
+            </div>
+
+            <div class="panel">
+                <div class="order-toolbar">
+                    <input type="search" id="order-search"
+                           placeholder="Search by order ID or product name...">
+
+                    <select id="order-status-filter">
+                        <option value="ALL">All Statuses</option>
+                        <option value="PLACED">Placed</option>
+                        <option value="SHIPPED">Shipped</option>
+                        <option value="DELIVERED">Delivered</option>
+                        <option value="CANCELLED">Cancelled</option>
+                    </select>
+                </div>
+
+                <p id="orders-message" class="message"></p>
+
+                <div class="table-container">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Order Date</th>
+                                <th>Status</th>
+                                <th>Update Status</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-body">
+                            <tr><td colspan="7">Loading orders...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="order-details-panel" class="panel order-details-panel" hidden>
+                <div class="details-heading">
+                    <div>
+                        <h3 id="details-title">Order Details</h3>
+                        <p class="muted">Products included in this order</p>
+                    </div>
+                    <button type="button" id="close-details-btn"
+                            class="secondary-btn">Close</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product ID</th>
+                                <th>Product Name</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="order-items-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer class="admin-footer">
+            © 2026 ShopEasy. All rights reserved.
+        </footer>
+    </main>
+</div>
+
+<script src="js/admin-orders.js"></script>
+</body>
+</html>

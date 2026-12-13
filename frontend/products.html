@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop Products | ShopEasy</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script defer src="js/common.js"></script>
+    <script defer src="js/home.js"></script>
+    <script defer src="js/products.js"></script>
+
+</head>
+
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="page-wrap">
+
+        <div class="page-title">
+
+            <span class="eyebrow purple">
+                SHOP THE COLLECTION
+            </span>
+
+            <h1>All products</h1>
+
+            <p>
+                Browse our collection and find your next favourite.
+            </p>
+
+        </div>
+
+        <div class="toolbar">
+
+            <input
+                id="product-search"
+                type="search"
+                placeholder="Search products..."
+            >
+
+            <select id="category-filter">
+
+                <option value="">All categories</option>
+
+            </select>
+
+            <select id="sort-filter">
+
+                <option value="default">Sort: Featured</option>
+
+                <option value="low">
+                    Price: Low to high
+                </option>
+
+                <option value="high">
+                    Price: High to low
+                </option>
+
+                <option value="name">
+                    Name: A to Z
+                </option>
+
+            </select>
+
+        </div>
+
+        <p id="products-message" class="message"></p>
+
+        <div
+            id="products-container"
+            class="product-grid">
+
+            <div class="loading">
+                Loading products...
+            </div>
+
+        </div>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>

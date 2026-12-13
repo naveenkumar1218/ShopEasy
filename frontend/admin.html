@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy | Admin Dashboard</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div id="admin-login-section" class="login-page">
+    <div class="login-card">
+        <div class="brand-mark">S</div>
+        <h1>ShopEasy Admin</h1>
+        <p class="muted">Sign in to manage your store</p>
+
+        <form id="admin-login-form">
+            <label for="admin-email">Email address</label>
+            <input type="email" id="admin-email"
+                   placeholder="Enter admin email" required>
+
+            <label for="admin-password">Password</label>
+            <input type="password" id="admin-password"
+                   placeholder="Enter password" required>
+
+            <button type="submit" id="admin-login-btn" class="primary-btn">
+                Sign In
+            </button>
+        </form>
+        <p id="login-message" class="message"></p>
+        <a href="index.html" class="back-link">← Back to Shop</a>
+    </div>
+</div>
+
+<div id="admin-dashboard" class="admin-layout" hidden>
+
+    <aside class="sidebar">
+        <a href="admin.html" class="sidebar-brand">
+            <span class="brand-mark small">S</span>
+            <span>ShopEasy</span>
+        </a>
+
+        <p class="sidebar-label">MAIN MENU</p>
+        <a href="#dashboard-section" class="nav-link active" data-section="dashboard-section">
+            <span>▦</span> Dashboard
+        </a>
+        <a href="#products-section" class="nav-link" data-section="products-section">
+            <span>▣</span> Products
+        </a>
+        <a href="admin-orders.html" class="nav-link">
+            <span>▤</span> Orders
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="index.html" class="nav-link">
+                <span>⌂</span> View Store
+            </a>
+            <button type="button" id="admin-logout-btn" class="logout-btn">
+                ↪ Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="muted small-text">STORE MANAGEMENT</p>
+                <h2 id="page-heading">Dashboard Overview</h2>
+            </div>
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small id="admin-welcome">Admin</small>
+                </div>
+            </div>
+        </header>
+
+        <section id="dashboard-section" class="content-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Welcome back!</h2>
+                    <p class="muted">Here is what's happening with your store.</p>
+                </div>
+                <button type="button" id="refresh-dashboard-btn" class="secondary-btn">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-icon purple">▣</div>
+                    <p>Total Products</p>
+                    <h2 id="total-products">--</h2>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon blue">▤</div>
+                    <p>Total Orders</p>
+                    <h2 id="total-orders">--</h2>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon orange">♙</div>
+                    <p>Total Customers</p>
+                    <h2 id="total-customers">--</h2>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon green">₹</div>
+                    <p>Total Revenue</p>
+                    <h2 id="total-revenue">--</h2>
+                </article>
+            </div>
+
+            <div class="panel low-stock-panel">
+                <div>
+                    <h3>Inventory Alert</h3>
+                    <p class="muted">Products that need stock attention</p>
+                </div>
+                <div class="low-stock-number">
+                    <strong id="low-stock-products">--</strong>
+                    <span>Low-stock products</span>
+                </div>
+            </div>
+
+            <div class="panel quick-panel">
+                <div>
+                    <h3>Quick Actions</h3>
+                    <p class="muted">Manage your store easily</p>
+                </div>
+                <div class="quick-actions">
+                    <button type="button" class="primary-btn" data-go-section="products-section">
+                        + Add Product
+                    </button>
+                    <a href="admin-orders.html" class="secondary-btn">
+                        Manage Orders →
+                    </a>
+                </div>
+            </div>
+
+            <p id="dashboard-message" class="message"></p>
+        </section>
+
+        <section id="products-section" class="content-section" hidden>
+            <div class="section-heading">
+                <div>
+                    <h2>Product Management</h2>
+                    <p class="muted">Add, update and manage your store products.</p>
+                </div>
+                <button type="button" id="refresh-btn" class="secondary-btn">
+                    ↻ Refresh Products
+                </button>
+            </div>
+
+            <div class="panel product-form-panel">
+                <h3 id="form-title">Add New Product</h3>
+
+                <form id="product-form" class="product-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="product-name">Product Name</label>
+                            <input type="text" id="product-name"
+                                   placeholder="Enter product name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-category">Category</label>
+                            <select id="product-category" required>
+                                <option value="">Select Category</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Fashion">Fashion</option>
+                                <option value="Home">Home</option>
+                                <option value="Books">Books</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Accessories">Accessories</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-price">Price (₹)</label>
+                            <input type="number" id="product-price"
+                                   min="0.01" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-quantity">Stock Quantity</label>
+                            <input type="number" id="product-quantity"
+                                   min="0" step="1" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="product-image-url">Image URL</label>
+                            <input type="url" id="product-image-url"
+                                   placeholder="https://example.com/image.jpg" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="product-description">Description</label>
+                            <textarea id="product-description"
+                                      placeholder="Enter product description"
+                                      rows="4" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="image-preview-wrap">
+                        <img id="product-image-preview" src=""
+                             alt="Product preview" hidden>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="save-btn" class="primary-btn">
+                            Add Product
+                        </button>
+                        <button type="button" id="cancel-btn"
+                                class="secondary-btn" hidden>
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+                <p id="form-message" class="message"></p>
+            </div>
+
+            <div class="panel">
+                <div class="table-heading">
+                    <div>
+                        <h3>All Products</h3>
+                        <p class="muted">Your current product inventory</p>
+                    </div>
+                    <span id="product-count" class="count-badge">0 products</span>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Image</th>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Category</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-table-body">
+                            <tr><td colspan="7">Loading products...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer class="admin-footer">
+            © 2026 ShopEasy. All rights reserved.
+        </footer>
+    </main>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

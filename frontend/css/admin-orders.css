@@ -1,0 +1,154 @@
+
+.order-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.order-stat-card {
+    background: white;
+    padding: 20px;
+    border: 1px solid #eceef4;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(25, 32, 56, 0.035);
+}
+
+.order-stat-card span {
+    display: block;
+    color: #8991a5;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.order-stat-card strong {
+    font-size: 26px;
+    color: #252b40;
+}
+
+.order-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.order-toolbar input,
+.order-toolbar select,
+.status-select {
+    padding: 10px 12px;
+    border: 1px solid #e0e3ed;
+    border-radius: 8px;
+    background: white;
+    color: #30364b;
+    outline: none;
+}
+
+.order-toolbar input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.order-toolbar input:focus,
+.order-toolbar select:focus,
+.status-select:focus {
+    border-color: #635bdb;
+}
+
+.orders-table {
+    min-width: 900px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.status-placed {
+    color: #a96b15;
+    background: #fff2d9;
+}
+
+.status-shipped {
+    color: #2569b0;
+    background: #e5f1ff;
+}
+
+.status-delivered {
+    color: #218354;
+    background: #e2f7ec;
+}
+
+.status-cancelled {
+    color: #c13d50;
+    background: #ffe8ec;
+}
+
+.status-select {
+    max-width: 125px;
+    font-size: 11px;
+    margin-right: 5px;
+}
+
+.update-status-btn {
+    background: #e9e7ff;
+    color: #554dcc;
+}
+
+.details-btn {
+    background: #e6f2ff;
+    color: #2672bd;
+}
+
+.order-details-panel {
+    margin-top: 22px;
+}
+
+.details-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.details-heading h3 {
+    margin-bottom: 5px;
+}
+
+@media (max-width: 950px) {
+    .order-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .order-toolbar {
+        flex-direction: column;
+    }
+
+    .order-toolbar input,
+    .order-toolbar select {
+        width: 100%;
+    }
+
+    .order-stats {
+        gap: 10px;
+    }
+
+    .order-stat-card {
+        padding: 14px;
+    }
+
+    .order-stat-card strong {
+        font-size: 22px;
+    }
+
+    .details-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
